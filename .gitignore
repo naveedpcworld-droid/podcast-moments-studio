@@ -17,3 +17,14 @@ __pycache__/
 .DS_Store
 ._*
 studio/templates/.models/
+
+# ChatGPT thumbnail tool: personal login + local files
+thumbnail-gpt/browser/
+thumbnail-gpt/config.json
+thumbnail-gpt/node_modules/
+thumbnail-gpt/.cgpt.port
+thumbnail-gpt/out/*
+thumbnail-gpt/refs/*
+!thumbnail-gpt/out/.gitkeep
+!thumbnail-gpt/refs/.gitkeep
+studio/niche/styles/*/

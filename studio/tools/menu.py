@@ -13,9 +13,6 @@ print('🎙️  PODCAST MOMENTS STUDIO\n')
 print(f'Channels: {len(rows)}  (' + ', '.join(f'{k} {v}' for k, v in sorted(langs.items(), key=lambda x: -x[1])[:8]) + ' …)')
 print(f'Projects: {len(projects)}' + (f"  ({', '.join(projects[-5:])})" if projects else ''))
 print('''
-Kya banana hai?
-  A. Best Moments  — ek episode → 10-20 min (default)
-  B. Theme compilation — 3-8 episodes → 20-60 min
-  C. Long / Top Videos — poore episodes → 1-4 ghante
-  D. Shorts — 9:16, 30-60 s
-Claude ko batao: podcast/channel (link ya language + niche) + type + captions (cold open / poori / nahi).''')
+Bas likho "compilation banao" — Claude khud plan dega:
+  podcast + theme + 4-8 episodes → 1 GHANTA+ video · editing template (P01-P10) · ChatGPT thumbnail (us channel ke style mein)
+  Shorts chahiye to: "shorts banao" (P08, 9:16)''')

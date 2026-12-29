@@ -11,7 +11,8 @@ Student ka message "Podcast Moments Studio setup karo" / repo link / PM- key ho 
    Phir is folder mein `cd` karo aur `studio/CLAUDE.md` poora parho.
 2. **Tools:** `python3 CHECK-MY-PC.py --fix` (Windows: `py`). Python na ho to install karo
    (Mac: `brew install python`; Windows: `winget install Python.Python.3.12`). ffmpeg, yt-dlp, numpy, pillow script khud lagata hai.
-   Dobara `python3 CHECK-MY-PC.py` jab tak sab ✅ na ho.
+   Dobara `python3 CHECK-MY-PC.py` jab tak sab ✅ na ho. `faster-whisper` aur `node` bhi lagao (gaaliyan + ChatGPT thumbnails);
+   phir `cd thumbnail-gpt && npm install && node open.js` → student us window mein **apna** ChatGPT login kare.
 3. **License:** message mein `PM-XXXX-XXXX-XXXX` ho to `python3 tools/license.py activate <key>`.
    Key na ho to student ko key page bhejo (course wali email se key milti hai). `tools/license.py` kabhi edit / bypass mat karo.
 4. **Test:** `python3 studio/tools/menu.py`

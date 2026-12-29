@@ -66,6 +66,7 @@ if FIX and not shutil.which("ffmpeg"):
 v = ffmpeg_version()
 line(bool(shutil.which("ffmpeg")), "ffmpeg", (shutil.which("ffmpeg") or "-> install") + (f"  (v{v})" if v else ""))
 line(bool(shutil.which("ffprobe")), "ffprobe", shutil.which("ffprobe") or "(ffmpeg ke sath aata hai)")
+line(bool(shutil.which("node")), "node", (shutil.which("node") or "-> ChatGPT thumbnails ke liye: brew install node / winget install OpenJS.NodeJS.LTS"), optional=True)
 
 print("\n=== 2. PYTHON PACKAGES ===")
 missing = [p for p, m in PKGS.items() if iu.find_spec(m) is None]
@@ -81,7 +82,7 @@ if FIX and omiss:
     pip_install(omiss)
 for p, m in OPTIONAL.items():
     ok = iu.find_spec(m) is not None
-    msg = {"faster-whisper": "jis video ki captions na hon (free, local)", "opencv-python-headless": "thumbnail ke liye chehre dhoondna"}[p]
+    msg = {"faster-whisper": "asli gaaliyan (captions mein [ __ ] hota hai) + bina captions wali video", "opencv-python-headless": "thumbnail ke liye chehre dhoondna"}[p]
     line(ok, p, msg if ok else msg + " — pip install " + p, optional=True)
 
 lic = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "license.py")

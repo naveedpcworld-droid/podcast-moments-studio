@@ -3,7 +3,7 @@
 
   python3 studio/tools/moments.py scan <project> [--min 30 --max 150 --top 40]
       -> <project>/candidates.md  (Claude ye parh kar moments.json likhta hai)  + candidates.json
-  python3 studio/tools/moments.py auto <project> [--n 12 --order time|score|countdown --hook 5]
+  python3 studio/tools/moments.py auto <project> [--n 12 | --target 60] [--order time|score|countdown --hook 5]
       -> moments.json khud (top N, overlap ke baghair) — jaldi ke liye / Claude ke picks ki base
   python3 studio/tools/moments.py check <project>
       -> moments.json validate + start/end ko jumlon ki boundary par snap; total length batata hai
@@ -146,7 +146,11 @@ def scan(pdir, lo, hi, top):
                     hits[k] = hits.get(k, 0) + v
             c['why'] = ', '.join(f'{k}×{v}' for k, v in sorted(hits.items(), key=lambda x: -x[1])) or 'loud/fast talk'
         # short punchy bites for the cold open
-        bites = sorted(({'src': s['id'], 'start': g['s'], 'end': g['e'], 'text': g['text'], 'score': f['score']}
+        # short punchy bites for the opening / highlights — gaali wali lines ("[ __ ]" / swear words) upar
+        def _sw(t):
+            return t.count('[ __ ]') + len(LEXC['swear'].findall(t))
+        bites = sorted(({'src': s['id'], 'start': g['s'], 'end': g['e'], 'text': g['text'],
+                         'score': round(f['score'] + 3.0 * min(_sw(g['text']), 2), 2), 'swear': _sw(g['text'])}
                         for g, f in zip(segs, feats) if 1.5 <= g['e'] - g['s'] <= 7), key=lambda b: -b['score'])[:15]
         allc += best
         report.append((s, best, bites, t))
@@ -162,19 +166,29 @@ def scan(pdir, lo, hi, top):
             txt = c['text'] if len(c['text']) < 900 else c['text'][:900] + ' …'
             md.append(f"**#{r}  {ts_short(c['start'])} → {ts_short(c['end'])}  ({c['dur']:.0f}s)  score {c['score']}**  "
                       f"_{c['why']}_  \n`\"src\": \"{s['id']}\", \"start\": \"{hms(c['start'])}\", \"end\": \"{hms(c['end'])}\"`\n\n> {txt}\n")
-        md.append('\n**Cold-open bites (2-7 s):**\n')
+        md.append('\n**Highlights / cold-open bites (2-7 s) — 🔞 = gaali wali line (highlights mein zaroor 2-3 lo):**\n')
         for b in bites:
-            md.append(f"- `{hms(b['start'])} → {hms(b['end'])}` ({b['score']}) {b['text'][:140]}")
+            md.append(f"- {'🔞 ' if b['swear'] else ''}`{hms(b['start'])} → {hms(b['end'])}` ({b['score']}) {b['text'][:140]}")
     open(os.path.join(pdir, 'candidates.md'), 'w', encoding='utf8').write('\n'.join(md) + '\n')
     print(f"✅ {len(allc)} candidates -> {os.path.relpath(os.path.join(pdir, 'candidates.md'))}")
 
 
-def auto(pdir, n, order, nhook, title):
+def auto(pdir, n, order, nhook, title, target=0):
     cj = os.path.join(pdir, 'candidates.json')
     if not os.path.exists(cj):
         sys.exit('❌ pehle: moments.py scan <project>')
     cands = json.load(open(cj, encoding='utf8'))
-    best = pick(cands, n)
+    if target:                                   # 1 ghanta+ : itne moments jab tak total >= target minutes
+        best, tot = [], 0.0
+        for c in pick(cands, 10 ** 6):
+            best.append(c)
+            tot += c['dur']
+            if tot >= target * 60:
+                break
+        if tot < target * 60:
+            print(f'⚠️  sirf {tot / 60:.0f} min mile — aur episodes do (fetch.py) ya scan --max 240 --top 40')
+    else:
+        best = pick(cands, n)
     if order == 'time':
         best.sort(key=lambda c: (c['src'], c['start']))
     elif order == 'countdown':
@@ -184,7 +198,8 @@ def auto(pdir, n, order, nhook, title):
         t = load_transcript(c['src'])
         segs = [s for s in t['segments'] if c['start'] <= s['s'] and s['e'] <= c['end'] and 1.5 <= s['e'] - s['s'] <= 7]
         if segs:
-            from_feats = max(segs, key=lambda s: len(s['text']) * (2 if re.search(r'[!?]', s['text']) else 1))
+            from_feats = max(segs, key=lambda s: len(s['text']) * (2 if re.search(r'[!?]', s['text']) else 1) *
+                             (4 if ('[ __ ]' in s['text'] or LEXC['swear'].search(s['text'])) else 1))
             hook.append({'src': c['src'], 'start': hms(from_feats['s']), 'end': hms(from_feats['e'])})
     m = {'title': title or os.path.basename(pdir), 'hook': hook,
          'moments': [{'src': c['src'], 'start': hms(c['start']), 'end': hms(c['end']),
@@ -241,13 +256,14 @@ def main():
     ap.add_argument('--order', choices=['time', 'score', 'countdown'], default='score')
     ap.add_argument('--hook', type=int, default=5)
     ap.add_argument('--title')
+    ap.add_argument('--target', type=float, default=0, help='auto: kul itne minute (1 ghanta+ = 60)')
     ap.add_argument('--no-snap', action='store_true')
     a = ap.parse_args()
     pdir = project_dir(a.project)
     if a.cmd == 'scan':
         scan(pdir, a.min, a.max, a.top)
     elif a.cmd == 'auto':
-        auto(pdir, a.n, a.order, a.hook, a.title)
+        auto(pdir, a.n, a.order, a.hook, a.title, a.target)
     else:
         check(pdir, not a.no_snap)
 
