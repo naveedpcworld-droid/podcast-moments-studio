@@ -26,6 +26,8 @@ SWEARS = [
     (r'cazz\w+', None), (r'stronz\w+', None), (r'vaffanculo', 'VAFFANC*LO'), (r'merda', 'M*RDA'),
 ]
 SWRX = [(re.compile(rf'^{p}$', re.I), d) for p, d in SWEARS]
+KNOWN = ['fucking', 'fucked', 'fucker', 'fuck', 'shitty', 'shit', 'bitches', 'bitch', 'asshole', 'ass', 'damn',
+         'dick', 'bastard', 'bullshit', 'motherfucker', 'pussy', 'cunt', 'goddamn', 'fucks', 'dumbass']
 CENSORED = re.compile(r'^\[\s*_+\s*\]$|^\[__\]$')       # YouTube auto-captions: "[ __ ]"
 VOW = 'AEIOUÁÉÍÓÚÄÖÜ'
 
@@ -35,6 +37,12 @@ def star(word):
     w = re.sub(r"[^\w'*]", '', word)
     if not w:
         return None
+    if re.fullmatch(r"[A-Za-z]{1,3}\*+[A-Za-z]*", w):      # Whisper khud censor karta hai: "f***ing", "F**K"
+        rx = re.compile('^' + re.escape(w.lower()).replace(r'\*', '.') + '$')
+        for full in KNOWN:
+            if rx.match(full):
+                return star(full)
+        return w.upper()
     for rx, disp in SWRX:
         if rx.match(w):
             if disp:
