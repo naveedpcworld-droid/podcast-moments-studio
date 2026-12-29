@@ -6,13 +6,15 @@ chhote aur saaf. Har tool shuru mein license check karta hai (`tools/license.py`
 (transcript parh kar). Kabhi kisi ki key repo mein mat likho.
 
 Reference style aur numbers: `ANALYSIS.md` (repo root) · Style rules: `studio/niche/STYLE.md` ·
-Channels: `studio/niche/CHANNELS.md` (227 channels, language verified) · Data: `studio/data/channels.csv`
+Channels: `studio/niche/CHANNELS.md` (355 channels, language verified, Hindi/Urdu/Punjabi/Saraiki nahi) · Data: `studio/data/channels.csv`
 
 ## 1. START MENU — TUM KHUD SAB SUGGEST KARO (student "compilation banao" / "video banao" kahe)
 **Student se sawal kam, suggestion zyada.** Pehle khud research karo, phir ek message mein poora PLAN do, student sirf "haan"
 ya badlaav bole:
 1. **Podcast:** student ne link diya → wohi. Warna `channels.py list --lang <student ki language> --min-views 300000` se
    3 channels suggest karo (views, niche, kyun). Jo pichle projects mein ho chuka (`studio/projects/`) woh dobara mat do.
+   **Zabaan (HARD — owner):** Hindi, Urdu, Punjabi, Saraiki channels kabhi suggest nahi. English, Spanish, Portuguese,
+   Chinese, Russian, Japanese, Korean, Italian, German, French, Polish, Swedish waghera.
 2. **Theme (1 ghanta+):** `channels.py top @handle --min-minutes 30 --n 30` + `niche/styles/<handle>.md` ke "theme ideas"
    se ek theme chuno ("Guests Who REFUSED to Take Advice", "The Most UNHINGED Couples"), aur us theme ke **4–8 episodes**.
 3. **Length (HARD — owner):** video **1 ghanta+** (60–120 min). Is ke liye 4–8 episodes, har episode se 6–12 moments
@@ -129,7 +131,11 @@ ChatGPT ko deta hai.
 - Title patterns aur examples: `studio/niche/STYLE.md`. Video ki apni zabaan mein likho (Spanish channel = Spanish title).
 - Description: 1–2 lines + **original episode ka link + channel credit** + `chapters.txt`.
 
-## 5. Library / data
+## 5. Library / data — EGO Lite browser se (owner rule)
+**Transcripts, channel ki video list aur about page EGO Lite browser se aate hain** (`studio/tools/ego.py`): asli browser,
+YouTube block / token ka masla nahi. `transcripts.py` / `channels.py` khud pehle EGO Lite try karte hain; na mile to yt-dlp.
+EGO Lite na ho to install: `sh tools/ego/install-mac.sh` (Windows: `tools\ego\install-windows.ps1`). Video download yt-dlp se.
+- `python3 studio/tools/ego.py transcript <id>` · `ego.py videos @handle --max 200` · `ego.py about @handle` (zabaan check).
 - `channels.py videos @handle` → `studio/data/videos/<handle>.csv` (id, views, minutes, title).
 - `transcripts.py channel @handle --limit 20` → top 20 lambe episodes ke transcripts (`studio/data/transcripts/`).
 - `transcripts.py all --lang Spanish --limit 5` → list ki ek poori language (lamba kaam; background mein chalao).

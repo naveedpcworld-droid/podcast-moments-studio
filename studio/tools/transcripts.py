@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Transcripts (word timings ke saath) — YouTube captions se, free, koi API key nahi.
+"""Transcripts — EGO Lite browser se (YouTube ka "Show transcript" panel; owner rule), warna yt-dlp captions. Free, koi key nahi.
 
   python3 studio/tools/transcripts.py get <url|id> [--lang es]       # ek video
   python3 studio/tools/transcripts.py channel @CalebHammer --limit 20 [--min-minutes 20]
@@ -122,6 +122,18 @@ def get(vid, lang=None, force=False, quiet=False):
         if not quiet:
             print(f'✓ already have {vid}')
         return json.load(open(out, encoding='utf8'))
+    import ego                                   # owner rule: pehle EGO Lite browser
+    if ego.available() and not os.environ.get('PM_NO_EGO'):
+        try:
+            words, meta = ego.transcript(vid, lang)
+            if len(words) > 20:
+                obj = save(vid, words, meta)
+                if not quiet:
+                    print(f"✅ {vid}  {len(obj['segments'])} lines, {len(words)} words  [{meta['lang']}/EGO Lite]  {(meta['title'] or '')[:70]}")
+                return obj
+        except Exception as e:
+            if not quiet:
+                print(f'   EGO Lite transcript nahi mila ({str(e)[:80]}) — yt-dlp try ...')
     inf = info(vid)
     key, fmts, src = pick_track(inf, lang)
     if not key:

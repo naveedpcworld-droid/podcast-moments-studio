@@ -5,9 +5,9 @@ student's own PC with Claude Code + Python + ffmpeg. No API keys.
 
 | Step | Tool |
 |---|---|
-| Channel list (227, language-verified) | `studio/data/channels.csv`, `studio/niche/CHANNELS.md`, `channels.py list` |
+| Channel list (355, language-verified via EGO Lite about pages; no Hindi/Urdu/Punjabi/Saraiki) | `studio/data/channels.csv`, `studio/niche/CHANNELS.md`, `channels.py list` |
 | Video list per channel | `channels.py videos @handle` / `channels.py top @handle` |
-| Transcripts with word timings | `transcripts.py get/channel/all/whisper` |
+| Transcripts | **EGO Lite browser** (`ego.py`, YouTube "Show transcript" panel) → yt-dlp → Whisper fallback |
 | Download episode(s) | `fetch.py <project> <url>...` |
 | Find best moments | `moments.py scan` (transcript + loudness + laughter + SponsorBlock) → Claude writes `moments.json` |
 | Build video | `build.py --template P01..P10` (highlights teaser, 4 caption styles, slang pop, bleep, countdown, 9:16) |

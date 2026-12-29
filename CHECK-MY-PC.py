@@ -76,7 +76,7 @@ for p, m in PKGS.items():
     ok = iu.find_spec(m) is not None
     line(ok, p, "" if ok else "-> pip install " + p)
 
-print("\n=== 3. OPTIONAL (Whisper transcript + thumbnail faces) ===")
+print("\n=== 3. OPTIONAL (EGO Lite browser + Whisper + thumbnail faces) ===")
 omiss = [p for p, m in OPTIONAL.items() if iu.find_spec(m) is None]
 if FIX and omiss:
     pip_install(omiss)
@@ -85,6 +85,10 @@ for p, m in OPTIONAL.items():
     msg = {"faster-whisper": "asli gaaliyan (captions mein [ __ ] hota hai) + bina captions wali video", "opencv-python-headless": "thumbnail ke liye chehre dhoondna"}[p]
     line(ok, p, msg if ok else msg + " — pip install " + p, optional=True)
 
+ego = shutil.which("ego-browser") or (os.path.exists(os.path.expanduser("~/.local/bin/ego-browser")) and "~/.local/bin/ego-browser")
+line(bool(ego), "EGO Lite", "transcripts + video lists + about (browser)" if ego else
+     ("install: sh tools/ego/install-mac.sh" if not WIN else
+      "install: powershell -NoProfile -ExecutionPolicy Bypass -File tools\\ego\\install-windows.ps1"), optional=True)
 lic = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "license.py")
 line(os.path.exists(lic), "license.py", "tools/license.py")
 

@@ -11,5 +11,5 @@ Kuch manually download / install **nahi** karna. Bas:
    **"compilation banao"**. Claude khud podcast, theme, episodes (1 ghanta+ video), editing template aur ChatGPT
    thumbnail ka plan deta hai — tum sirf "haan" bolo.
 
-Andar: 227 podcast channels (English, Spanish, Portuguese, German, Italian, Korean, Japanese + aur), har channel ki
+Andar: 355 podcast channels (English, Spanish, Portuguese, Chinese, Russian, Japanese, Korean, Italian, German, French, Polish, Swedish + aur; Hindi/Urdu/Punjabi/Saraiki nahi), har channel ki
 videos aur transcripts nikalne ke tools, best moments khud dhoondne wala scanner, aur 1080p compilation + thumbnail.

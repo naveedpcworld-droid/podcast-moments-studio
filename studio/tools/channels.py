@@ -26,7 +26,15 @@ def fmt(n):
 
 
 def fetch_videos(handle, limit=300):
-    """/videos + /streams tabs (flat) -> list of dicts."""
+    """/videos + /streams tabs -> list of dicts. Pehle EGO Lite browser (owner rule), warna yt-dlp."""
+    import ego
+    if ego.available() and not os.environ.get('PM_NO_EGO'):
+        try:
+            v = ego.videos(handle, limit)
+            if v:
+                return v
+        except Exception as e:
+            print(f'   EGO Lite list nahi mili ({str(e)[:80]}) — yt-dlp ...')
     base = f"https://www.youtube.com/{handle if handle.startswith('@') else '@' + handle}"
     out, seen = [], set()
     for tab in ('videos', 'streams'):

@@ -15,10 +15,10 @@ rows = list(csv.DictReader(open(os.path.join(DATA, 'channels.csv'), encoding='ut
 by = defaultdict(list)
 for r in rows:
     by[r['language']].append(r)
-order = ['English', 'Spanish', 'Portuguese', 'German', 'Italian', 'Korean', 'Japanese']
+order = ['English', 'Spanish', 'Portuguese', 'Chinese (Mandarin)', 'Chinese (Cantonese)', 'Russian', 'Japanese', 'Korean', 'Italian', 'German', 'French', 'Polish', 'Swedish']
 langs = [l for l in order if l in by] + sorted(l for l in by if l not in order)
 md = ['# Podcast channels — source list for best-moments compilations\n',
-      f'{len(rows)} channels. Hindi channels left out on purpose. Language was checked for every channel from its '
+      f'{len(rows)} channels. Hindi, Urdu, Punjabi and Saraiki channels are left out on purpose (owner rule). Language was checked for every channel from its '
       'YouTube about page (description words, country, keywords, and titles where needed), not guessed from the name.',
       '"Avg views" = median views of the channel\'s recent long videos (about the last 10–20).',
       'Same data as `studio/data/channels.csv`. Rebuild with `python3 studio/tools/channels_md.py`.\n',

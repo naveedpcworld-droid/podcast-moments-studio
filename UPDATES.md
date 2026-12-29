@@ -1,5 +1,12 @@
 # Updates
 
+## v1.2 — 2026-12-29
+- Channels: 355 (130 new), Hindi/Urdu/Punjabi/Saraiki removed. New: Chinese, Russian, French, Polish, Swedish, Dutch, Turkish,
+  Czech, Romanian, Greek, Danish, Finnish + more Japanese, Korean, Spanish, Portuguese, English. Language checked on each
+  channel's YouTube about page with EGO Lite.
+- **EGO Lite browser** is now the main data source: transcripts (YouTube "Show transcript" panel), channel video lists, about pages
+  (`studio/tools/ego.py`). yt-dlp is the fallback (and still downloads the videos).
+
 ## v1.1 — 2026-12-29
 - 10 editing templates (P01–P10). Highlights teaser ("IN THIS VIDEO") in P02/P03/P04/P05/P06/P09/P10.
 - Slang: real swears via local Whisper (YouTube hides them as `[ __ ]`), shown starred (F*CK, B*TCH); red slang pop; bleep template.
