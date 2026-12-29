@@ -1,0 +1,19 @@
+# secrets / license
+license.lic
+studio/config.env
+.env
+
+# project media + working files (repo mein nahi)
+studio/projects/*/
+!studio/projects/.gitkeep
+
+# collected data (har student apna banata hai)
+studio/data/videos/
+studio/data/transcripts/
+
+# python / os
+__pycache__/
+*.pyc
+.DS_Store
+._*
+studio/templates/.models/
