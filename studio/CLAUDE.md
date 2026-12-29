@@ -46,7 +46,9 @@ Type D (Shorts): har moment ka alag project/moments.json (1 moment, 30–60 s), 
 {
   "title": "He Stormed Off Financial Audit — Best Moments",
   "hook":    [{"src": "<id>", "start": "12:10.4", "end": "12:12.9"}],
-  "moments": [{"src": "<id>", "start": "1:28.4", "end": "2:08.4", "title": "Meet Molly and Riley"}]
+  "moments": [{"src": "<id>", "start": "1:28.4", "end": "2:08.4", "title": "Meet Molly and Riley"},
+              {"src": "<id>", "start": "10:04.9", "end": "10:46.2", "title": "I pay taxes for this?",
+               "skip": [["10:29.95", "10:35.1"]]}]
 }
 ```
 
@@ -64,8 +66,11 @@ Type D (Shorts): har moment ka alag project/moments.json (1 moment, 30–60 s), 
   wale moment ke taur par rakho, ya chhod do.
 
 ## 3. QC (har video, khud)
-- Preview ke frames dekho: `ffmpeg -i out/<p>_preview.mp4 -vf "fps=1/20,scale=426:-1,tile=4x4" -frames:v 1 qc.jpg`, phir Read.
-  Captions parhne layak, card ka text frame ke andar, koi kala / jama hua frame na ho.
+- `python3 studio/tools/qc.py <project>` → `out/qc/qc_<n>.jpg` (har moment, 1 frame/sec, **source timestamps** ke saath).
+  Har sheet Read karo: TV / movie / cartoon / meme cutaway, ad, kala frame dikhe to us moment par
+  `"skip": [["<from>", "<to>"]]` lagao (sheet ke timestamps). Phir build dobara.
+- Preview ke frames bhi dekho (`ffmpeg -i out/<p>_preview.mp4 -vf "fps=1/20,scale=426:-1,tile=4x4" -frames:v 1 qc.jpg`):
+  captions parhne layak, card ka text frame ke andar.
 - Har moment ke shuru aur akhir ka transcript dobara parho: jumla poora hai?
 - `out/chapters.txt` YouTube description mein jata hai.
 

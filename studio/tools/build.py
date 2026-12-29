@@ -184,7 +184,17 @@ def main():
         marks.append((len(order), x.get('title') or f'Moment {k + 1}'))
         if a.cards and x.get('title'):
             add('card', x['src'], parse_t(x['start']) + 1, x['title'], 1.4, f'#{k + 1}')
-        add('clip', x['src'], parse_t(x['start']), parse_t(x['end']), a.captions == 'all', False)
+        # "skip": [["10:30", "10:35"]] = moment ke andar se ye hisse kaat do (third-party cutaway, ad, dead air)
+        pieces, cur = [], parse_t(x['start'])
+        for sa, sb in sorted((parse_t(p), parse_t(q)) for p, q in x.get('skip', [])):
+            if sa > cur:
+                pieces.append((cur, sa))
+            cur = max(cur, sb)
+        if parse_t(x['end']) > cur:
+            pieces.append((cur, parse_t(x['end'])))
+        for s_, e_ in pieces:
+            if e_ - s_ >= 0.5:
+                add('clip', x['src'], s_, e_, a.captions == 'all', False)
 
     def do(job):
         kind, p, args = job
