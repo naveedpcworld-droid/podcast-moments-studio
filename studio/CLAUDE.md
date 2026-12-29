@@ -40,7 +40,7 @@ python3 studio/tools/transcripts.py show <id> --from 1:05:00 --to 1:12:00
 #    (65 min tak top moments) — phir khud parh kar kamzor moments badlo, titles likho.
 # e) check + preview (480p, ~1 min) + frames dekh kar khud QC
 python3 studio/tools/moments.py check <project>
-python3 studio/tools/qc.py <project>                               # cutaways pakdo (section 3)
+python3 studio/tools/qc.py <project> --suspects                    # cutaways khud pakdo (section 3)
 python3 studio/tools/build.py <project> --template P03 --preview
 # f) final (1080p)
 python3 studio/tools/build.py <project> --template P03
@@ -80,7 +80,11 @@ Overrides: `--captions off|hook|all`, `--cap-style anton|karaoke|box|clean`, `--
   wale moment ke taur par rakho, ya chhod do.
 
 ## 3. QC (har video, khud)
-- `python3 studio/tools/qc.py <project>` → `out/qc/qc_<n>.jpg` (har moment, 1 frame/sec, **source timestamps** ke saath).
+- **Pehle:** `python3 studio/tools/qc.py <project> --suspects` → `out/qc/suspects.jpg` + `suspects.json`: tool khud woh frames
+  dhoondta hai jo episode ke studio look jaise NAHI (cartoon / movie / meme cutaway, letterbox, ad graphic). Sheet dekho; asli
+  cutaway par suspects.json ka `skip` us moment mein lagao (show ke apne zoom / spreadsheet / squeeze effects theek hain).
+  Ad / app graphic wala moment poora nikal do.
+- Shak ho to: `python3 studio/tools/qc.py <project> --only 7` → `out/qc/qc_<n>.jpg` (1 frame/sec, **source timestamps** ke saath).
   Har sheet Read karo: TV / movie / cartoon / meme cutaway, ad, kala frame dikhe to us moment par
   `"skip": [["<from>", "<to>"]]` lagao (sheet ke timestamps). Phir build dobara.
 - Preview ke frames bhi dekho (`ffmpeg -i out/<p>_preview.mp4 -vf "fps=1/20,scale=426:-1,tile=4x4" -frames:v 1 qc.jpg`):
