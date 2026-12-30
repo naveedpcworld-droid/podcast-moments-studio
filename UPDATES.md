@@ -1,5 +1,10 @@
 # Updates
 
+## v1.3 (2026-12-30) — Download kabhi nahi atakta
+- `studio/tools/download.py`: 7 tareeqe khud ek ke baad ek (yt-dlp normal, doosre player clients, kam quality, browser login, EGO Lite login, Apify, archive.org), phir student file khud rakhe.
+- `download.py test <id>`: kaun sa tareeqa chalta hai, bina download.
+- Login hamesha SPARE Google account se (main account nahi).
+
 ## v1.2 — 2026-12-29
 - Channels: 355 (130 new), Hindi/Urdu/Punjabi/Saraiki removed. New: Chinese, Russian, French, Polish, Swedish, Dutch, Turkish,
   Czech, Romanian, Greek, Danish, Finnish + more Japanese, Korean, Spanish, Portuguese, English. Language checked on each

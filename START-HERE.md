@@ -13,3 +13,7 @@ Kuch manually download / install **nahi** karna. Bas:
 
 Andar: 355 podcast channels (English, Spanish, Portuguese, Chinese, Russian, Japanese, Korean, Italian, German, French, Polish, Swedish + aur; Hindi/Urdu/Punjabi/Saraiki nahi), har channel ki
 videos aur transcripts nikalne ke tools, best moments khud dhoondne wala scanner, aur 1080p compilation + thumbnail.
+
+**Download atak jaye** ("Sign in to confirm you're not a bot"): Claude khud 7 tareeqe try karta hai. Phir bhi na ho to
+Claude aap se kahega ke browser (ya EGO Lite) mein **alag / spare Google account** se YouTube login karo — apna main
+account kabhi nahi. Ya episode ki mp4 khud de do.

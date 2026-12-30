@@ -142,11 +142,25 @@ EGO Lite na ho to install: `sh tools/ego/install-mac.sh` (Windows: `tools\ego\in
 - Captions na hon: `transcripts.py whisper <id> <file>` (local, free; `pip install faster-whisper`).
 
 ## 6. Errors
-- `yt-dlp` "Sign in to confirm you're not a bot" / 429 = YouTube ne is internet (IP) se downloads rok diye. Bot-check ko
-  bypass karne ki koshish **mat** karo, aur student ko permission email waghera mat do: ye sirf download ka masla hai.
-  1) `pip install -U yt-dlp` + 30–60 min ruk kar dobara (WiFi badalna / router restart bhi chalta hai).
-  2) Phir bhi na ho → student se kaho episode ki mp4 khud `studio/projects/<project>/src/<id>.mp4` mein rakh de
-     (`<id>` = YouTube id, link ke `v=` ke baad). Phir wahi `fetch.py` command dobara: file mil gayi to download skip,
-     transcript EGO Lite se aata hai, baaqi sab normal.
+- **Download fail / "Sign in to confirm you're not a bot" / 429** (YouTube ne is internet se downloads roke). `fetch.py`
+  (andar `download.py`) **khud** saare tareeqe ek ke baad ek try karta hai — tum bas command chalao:
+  1) yt-dlp normal (retry + sleep) → 2) doosre YouTube player clients (web_embedded, mweb) → 3) kam quality (480p / 360p)
+  → 4) browser login (`COOKIES_BROWSER` set ho to) → 5) EGO Lite login (`COOKIES_BROWSER=ego`) → 6) Apify (student ka apna
+  `APIFY_TOKEN` ho to) → 7) archive.org par wohi video → 8) student file khud rakhe.
+  Kaun sa chalta hai dekhna ho: `python3 studio/tools/download.py test <id>` (kuch download nahi hota).
+  **Sab fail ho to student se poocho (sirf tab):**
+  a) **Browser login (sab se aasaan):** student apne browser mein **SPARE Google account** se youtube.com login kare
+     (apna main account **KABHI nahi** — bohat downloads par YouTube us account ko rok sakta hai). Phir `studio/config.env` mein
+     `COOKIES_BROWSER=chrome` (Mac: chrome / safari / edge / brave; **Windows: firefox** — Windows par Chrome ka login yt-dlp
+     nahi parh sakta). Ya ek dafa: `fetch.py <project> <id> --browser chrome`.
+  b) **EGO Lite login:** student EGO Lite mein spare account se youtube.com login kare **aur khud** `ego://flags/#allow-ego-node-cdp-cookie-reads`
+     on karke EGO relaunch kare (ye flag tum on mat karo — student ki marzi). Phir `COOKIES_BROWSER=ego`. Cookies sirf download
+     ke waqt `~/.pm-studio/` mein banti hain aur foran delete.
+  c) **Apify:** student ke paas apna apify.com account ho to `APIFY_TOKEN=<us ka token>` `studio/config.env` mein (repo mein
+     kabhi nahi; credits student ke).
+  d) **File khud:** episode ki mp4 `studio/projects/<project>/src/<id>.mp4` mein (`<id>` = link ke `v=` ke baad) → wahi
+     `fetch.py` dobara: file mil gayi to download skip, transcript EGO Lite se.
+  Aur: `pip install -U yt-dlp`, 30–60 min ruk kar dobara, WiFi badalna / router restart. **Kabhi nahi:** bot-check todna,
+  PO-token generator, IP badalne wale proxy, captcha solver. Student ko permission email waghera mat do — ye sirf download ka masla hai.
 - Transcript galat zabaan mein aaye: `transcripts.py get <id> --lang <code> --force`.
 - License error: student se key lo → `python3 tools/license.py activate PM-XXXX-XXXX-XXXX`. Bypass kabhi nahi.

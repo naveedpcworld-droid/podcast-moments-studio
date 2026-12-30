@@ -13,21 +13,10 @@ from common import project_dir, run, ytdlp, vid_id, need, save_json, load_transc
 import transcripts  # noqa: E402
 
 
-def download(pdir, vid, q=720):
-    have = [p for p in glob.glob(os.path.join(pdir, 'src', f'{vid}.*')) if not p.endswith(('.part', '.ytdl', '.json'))]
-    if have:
-        print(f'✓ already downloaded {os.path.basename(have[0])}')
-        return have[0]
-    out = os.path.join(pdir, 'src', f'{vid}.%(ext)s')
-    fmtsel = f'bv*[height<={q}][ext=mp4]+ba[ext=m4a]/bv*[height<={q}]+ba/b[height<={q}]/b'
-    print(f'📥 downloading {vid} ({q}p) ...', flush=True)
-    r = run(ytdlp() + ['-f', fmtsel, '--merge-output-format', 'mp4', '--no-playlist', '--no-warnings',
-                       '--concurrent-fragments', '4', '-o', out, f'https://www.youtube.com/watch?v={vid}'],
-            quiet=False, check=False)
-    have = [p for p in glob.glob(os.path.join(pdir, 'src', f'{vid}.*')) if not p.endswith(('.part', '.ytdl'))]
-    if r.returncode != 0 or not have:
-        sys.exit(f'❌ download fail: {vid}')
-    return have[0]
+def download(pdir, vid, q=720, browser=None):
+    """Saare download tareeqe ek ke baad ek (download.py)."""
+    import download as dl
+    return dl.download(pdir, vid, q, browser)
 
 
 def main():
@@ -36,13 +25,14 @@ def main():
     ap.add_argument('urls', nargs='+')
     ap.add_argument('--q', type=int, default=720)
     ap.add_argument('--lang')
+    ap.add_argument('--browser', help='chrome|firefox|safari|edge|brave|ego — spare account login se download')
     a = ap.parse_args()
     need('ffmpeg')
     pdir = project_dir(a.project)
     srcs = []
     for u in a.urls:
         vid = vid_id(u)
-        path = download(pdir, vid, a.q)
+        path = download(pdir, vid, a.q, a.browser)
         t = load_transcript(vid) or transcripts.get(vid, a.lang)
         if not t:
             print('   captions nahi — local Whisper chala raha hun (free, thora waqt lagega) ...')
