@@ -142,6 +142,11 @@ EGO Lite na ho to install: `sh tools/ego/install-mac.sh` (Windows: `tools\ego\in
 - Captions na hon: `transcripts.py whisper <id> <file>` (local, free; `pip install faster-whisper`).
 
 ## 6. Errors
-- `yt-dlp` "Sign in to confirm" / 429: thori der ruko, `pip install -U yt-dlp`, phir dobara.
+- `yt-dlp` "Sign in to confirm you're not a bot" / 429 = YouTube ne is internet (IP) se downloads rok diye. Bot-check ko
+  bypass karne ki koshish **mat** karo, aur student ko permission email waghera mat do: ye sirf download ka masla hai.
+  1) `pip install -U yt-dlp` + 30–60 min ruk kar dobara (WiFi badalna / router restart bhi chalta hai).
+  2) Phir bhi na ho → student se kaho episode ki mp4 khud `studio/projects/<project>/src/<id>.mp4` mein rakh de
+     (`<id>` = YouTube id, link ke `v=` ke baad). Phir wahi `fetch.py` command dobara: file mil gayi to download skip,
+     transcript EGO Lite se aata hai, baaqi sab normal.
 - Transcript galat zabaan mein aaye: `transcripts.py get <id> --lang <code> --force`.
 - License error: student se key lo → `python3 tools/license.py activate PM-XXXX-XXXX-XXXX`. Bypass kabhi nahi.
